@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Web App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 30px;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: #1e293b;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+    .task-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .task-input input, .task-input button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    .task-input input {
+      flex: 1;
+      outline: none;
+    }
+    .task-input button {
+      background: #38bdf8;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .task-input button:hover {
+      background: #0284c7;
+    }
+    ul {
+      list-style: none;
+    }
+    li {
+      background: #334155;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    li.completed {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+    .task-text {
+      flex: 1;
+    }
+    .actions button {
+      margin-left: 5px;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .complete { background: #10b981; color: white; }
+    .edit { background: #facc15; color: black; }
+    .delete { background: #ef4444; color: white; }
+    .date-time {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📌 To-Do List</h1>
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Enter task...">
+      <input type="datetime-local" id="taskDateTime">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskDateTime = document.getElementById("taskDateTime");
+    const taskList = document.getElementById("taskList");
+
+    function addTask() {
+      if (taskInput.value === "") return alert("Please enter a task");
+
+      let li = document.createElement("li");
+
+      let taskContent = document.createElement("div");
+      taskContent.classList.add("task-text");
+      taskContent.innerHTML = `<div>${taskInput.value}</div> 
+                               <div class="date-time">${taskDateTime.value || "No deadline"}</div>`;
+
+      let actions = document.createElement("div");
+      actions.classList.add("actions");
+
+      let completeBtn = document.createElement("button");
+      completeBtn.innerText = "✔";
+      completeBtn.classList.add("complete");
+      completeBtn.onclick = () => li.classList.toggle("completed");
+
+      let editBtn = document.createElement("button");
+      editBtn.innerText = "✎";
+      editBtn.classList.add("edit");
+      editBtn.onclick = () => {
+        taskInput.value = taskContent.children[0].innerText;
+        taskDateTime.value = taskDateTime.value;
+        li.remove();
+      };
+
+      let deleteBtn = document.createElement("button");
+      deleteBtn.innerText = "🗑";
+      deleteBtn.classList.add("delete");
+      deleteBtn.onclick = () => li.remove();
+
+      actions.append(completeBtn, editBtn, deleteBtn);
+
+      li.append(taskContent, actions);
+      taskList.appendChild(li);
+
+      taskInput.value = "";
+      taskDateTime.value = "";
+    }
+  </script>
+</body>
+</html>
